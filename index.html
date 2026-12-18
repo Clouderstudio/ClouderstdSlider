@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Before After Slider</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: transparent; overflow: hidden; display: flex; justify-content: center; }
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 2400px;
+      aspect-ratio: 2400 / 3000;
+      overflow: hidden;
+      user-select: none;
+    }
+    .container img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .img-before {
+      clip-path: inset(0 50% 0 0);
+    }
+    .slider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      font-size: 16px;
+      color: #222;
+    }
+    input[type="range"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Gambar Kanan / Final -->
+    <img src="Untitled%20Artwork.jpg" alt="Final">
+    <!-- Gambar Kiri / Sketch -->
+    <img src="Untitled%20Artwork%20(3).jpg" alt="Sketch" class="img-before" id="beforeImg">
+    <div class="slider-line" id="line"></div>
+    <div class="slider-handle" id="handle">↔</div>
+    <input type="range" min="0" max="100" value="50" id="slider">
+  </div>
+
+  <script>
+    const slider = document.getElementById('slider');
+    const beforeImg = document.getElementById('beforeImg');
+    const line = document.getElementById('line');
+    const handle = document.getElementById('handle');
+
+    slider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      beforeImg.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      line.style.left = `${val}%`;
+      handle.style.left = `${val}%`;
+    });
+  </script>
+</body>
+</html>
